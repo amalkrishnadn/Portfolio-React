@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#0D0D0D"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" stroke="#C6FF00" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="10" y="14" width="44" height="36" rx="6" fill="#C6FF00"/>
+  <text x="32" y="39" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="800" font-size="22" letter-spacing="1" fill="#0D0D0D">AK</text>
+</svg>

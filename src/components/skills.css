@@ -1,8 +1,10 @@
 /* ── Section ── */
 .skills {
   background-color: var(--bg);
-  padding: 100px 40px;
+  padding: 110px 40px;
   border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
 }
 
 .skills-container {
@@ -10,32 +12,146 @@
   margin: auto;
 }
 
+.skills-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ── Top 3D Tech Core Banner ── */
+.skills-overview {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 32px;
+  padding: 32px 36px;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skills-kicker {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--lime);
+  margin-bottom: 12px;
+}
+
+.skills-title {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.skills-title-accent {
+  color: var(--lime);
+}
+
+.skills-subtitle {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 480px;
+  margin-bottom: 20px;
+}
+
+.skills-active-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border2);
+  background: rgba(13, 13, 13, 0.72);
+}
+
+.readout-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.readout-value {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--lime);
+}
+
+.skills-canvas-box {
+  position: relative;
+  height: 240px;
+  width: 100%;
+}
+
+.skills-canvas-shell {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Grid Wrapper & SVG Connecting Paths ── */
+.skills-grid-wrap {
+  position: relative;
+}
+
+.skills-circuit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.skills-circuit-path {
+  stroke: rgba(198, 255, 0, 0.28);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
 /* ── Grid ── */
 .skills-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  overflow: hidden;
+  gap: 20px;
 }
 
 /* ── Panel ── */
 .skill-panel {
-  padding: 40px;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  padding: 34px;
+  border-radius: 10px;
   position: relative;
-  transition: background-color 0.25s;
+  overflow: hidden;
+  transition: transform 0.2s ease-out, border-color 0.25s ease, background-color 0.25s ease;
+  transform-style: preserve-3d;
 }
 
-.skill-panel:nth-child(even) {
-  border-right: none;
+.skill-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(198, 255, 0, 0.11),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
 }
 
-.skill-panel:nth-child(3),
-.skill-panel:nth-child(4) {
-  border-bottom: none;
+.skill-panel:hover .skill-spotlight,
+.skill-panel:focus-visible .skill-spotlight {
+  opacity: 1;
 }
 
 .skill-panel::after {
@@ -43,17 +159,20 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 2px;
+  width: 3px;
   height: 0;
   background: var(--lime);
   transition: height 0.35s ease;
 }
 
-.skill-panel:hover {
-  background-color: var(--bg2);
+.skill-panel:hover,
+.skill-panel.is-highlighted {
+  border-color: var(--lime-border);
+  background-color: rgba(24, 24, 27, 0.88);
 }
 
-.skill-panel:hover::after {
+.skill-panel:hover::after,
+.skill-panel.is-highlighted::after {
   height: 100%;
 }
 
@@ -62,19 +181,21 @@
   display: flex;
   align-items: baseline;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
 }
 
 .skill-panel-num {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--lime);
   letter-spacing: 0.08em;
 }
 
-.skill-panel h2 {
-  font-size: 18px;
+.skill-panel h3 {
+  font-size: 20px;
   font-weight: 700;
   color: var(--text);
   flex: 1;
@@ -82,56 +203,77 @@
 
 .skill-panel-count {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.1em;
-  color: var(--dim);
+  color: var(--muted);
   text-transform: uppercase;
+}
+
+.skill-panel-summary {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 22px;
+  position: relative;
+  z-index: 1;
 }
 
 /* Tags */
 .skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 9px;
+  position: relative;
+  z-index: 1;
 }
 
 .skill-tags span {
-  padding: 6px 14px;
-  border: 1px solid var(--border);
-  border-radius: 2px;
+  padding: 7px 14px;
+  border: 1px solid var(--border2);
+  border-radius: 4px;
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 500;
-  color: var(--muted);
-  background-color: transparent;
+  color: var(--text);
+  background-color: rgba(13, 13, 13, 0.55);
   cursor: default;
   transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.2s;
 }
 
 .skill-tags span:hover {
-  color: var(--text);
-  border-color: var(--border2);
+  border-color: var(--lime);
+  color: var(--lime);
   transform: translateY(-2px);
 }
 
 /* Accent tags */
 .skill-tags .tag-accent {
   color: var(--lime);
-  border-color: rgba(198,255,0,0.3);
+  border-color: rgba(198, 255, 0, 0.4);
   background-color: var(--lime-dim);
+  font-weight: 700;
 }
 
 .skill-tags .tag-accent:hover {
-  background-color: rgba(198,255,0,0.14);
+  background-color: rgba(198, 255, 0, 0.16);
   border-color: var(--lime);
-  color: var(--lime);
 }
 
 /* ── Responsive ── */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+  .skills-overview {
+    grid-template-columns: 1fr;
+    padding: 28px 24px;
+  }
 
+  .skills-canvas-box {
+    height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
   .skills {
-    padding: 70px 20px;
+    padding: 76px 20px;
   }
 
   .skills-grid {
@@ -139,19 +281,8 @@
   }
 
   .skill-panel {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-    padding: 30px 24px;
+    padding: 26px 22px;
   }
-
-  .skill-panel:last-child {
-    border-bottom: none;
-  }
-
-  .skill-panel:nth-child(3) {
-    border-bottom: 1px solid var(--border);
-  }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
